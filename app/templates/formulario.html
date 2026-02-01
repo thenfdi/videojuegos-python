@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ "Editar" if videojuego else "Nuevo" }} Videojuego{% endblock %}
+
+{% block content %}
+<h1>{{ "Editar" if videojuego else "Añadir nuevo" }} videojuego</h1>
+
+<div class="card">
+    <form method="POST">
+        <div class="form-group">
+            <label>Título *</label>
+            <input type="text" name="titulo" value="{{ videojuego.titulo if videojuego else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Año *</label>
+            <input type="number" name="año" value="{{ videojuego.año if videojuego else '' }}" 
+                   min="1970" max="2030" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Consola *</label>
+            <input type="text" name="consola" value="{{ videojuego.consola if videojuego else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Género *</label>
+            <input type="text" name="genero" value="{{ videojuego.genero if videojuego else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Desarrollador</label>
+            <input type="text" name="desarrollador" value="{{ videojuego.desarrollador if videojuego else '' }}">
+        </div>
+        
+        <div class="form-group">
+            <label>Precio (€)</label>
+            <input type="number" name="precio" step="0.01" value="{{ videojuego.precio if videojuego else '' }}">
+        </div>
+        
+        <button type="submit" class="btn">Guardar</button>
+        <a href="/videojuegos" class="btn btn-danger">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

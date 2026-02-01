@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Videojuegos{% endblock %}
+
+{% block content %}
+<h1>Colección de videojuegos</h1>
+
+{% if videojuegos %}
+    {% for vj in videojuegos %}
+    <div class="card">
+        <h3>{{ vj.titulo }}</h3>
+        <p><strong>Año:</strong> {{ vj.año }}</p>
+        <p><strong>Consola:</strong> {{ vj.consola }}</p>
+        <p><strong>Género:</strong> {{ vj.genero }}</p>
+        {% if vj.desarrollador %}
+        <p><strong>Desarrollador:</strong> {{ vj.desarrollador }}</p>
+        {% endif %}
+        {% if vj.precio %}
+        <p><strong>Precio:</strong> {{ "%.2f"|format(vj.precio) }}€</p>
+        {% endif %}
+        <div style="margin-top: 15px;">
+            <a href="/videojuegos/editar/{{ vj.id }}" class="btn">Editar</a>
+            <a href="/videojuegos/eliminar/{{ vj.id }}" class="btn btn-danger" 
+               onclick="return confirm('¿Seguro que quieres eliminar este juego?')">Eliminar</a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p>No hay videojuegos registrados todavía.</p>
+        <a href="/videojuegos/nuevo" class="btn">Añadir el primero</a>
+    </div>
+{% endif %}
+{% endblock %}

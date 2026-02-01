@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Videojuegos{% endblock %}
+
+{% block content %}
+<h1>Bienvenido a la gestión de videojuegos</h1>
+<div class="card">
+    <h2>¿Qué puedes hacer aquí?</h2>
+    <p>Esta aplicación te permite gestionar tu colección de videojuegos.</p>
+    <ul style="margin: 15px 0; line-height: 2;">
+        <li>Ver todos los videojuegos registrados</li>
+        <li>Añadir nuevos títulos</li>
+        <li>Editar información existente</li>
+        <li>Eliminar juegos de la colección</li>
+    </ul>
+    <a href="/videojuegos" class="btn">Ver colección</a>
+</div>
+{% endblock %}
